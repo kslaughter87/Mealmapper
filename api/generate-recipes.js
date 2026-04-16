@@ -1,7 +1,10 @@
 export default async function handler(req, res) {
   try {
-    const { ingredients } = req.body;
+const body = typeof req.body === "string" 
+  ? JSON.parse(req.body) 
+  : req.body || {};
 
+const ingredients = body.ingredients;
     const response = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
